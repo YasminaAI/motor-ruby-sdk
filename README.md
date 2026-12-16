@@ -1,6 +1,6 @@
 # Yasminaai Ruby Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FYasminaAI%2Fmotor-ruby-sdk)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Yasminaai%2FRuby)
 
 The Yasminaai Ruby library provides convenient access to the Yasminaai APIs from Ruby.
 
@@ -19,7 +19,7 @@ The Yasminaai Ruby library provides convenient access to the Yasminaai APIs from
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/YasminaAI/motor-ruby-sdk/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
@@ -31,11 +31,20 @@ require "yasminaai"
 client = Yasminaai::Client.new(token: "<token>")
 
 client.quotes.request_quotes(
-  otp: "123456",
-  owner_id: "owner_id",
-  phone: "phone",
-  birthdate: "2023-01-15",
-  car_estimated_cost: 1.1
+  otp: "1234",
+  owner_id: "7001234567",
+  authorized_person_id: "1012345678",
+  email: "fleet@example.com",
+  phone: "0500000000",
+  car_sequence_number: "123456789",
+  is_ownership_transfer: false,
+  car_estimated_cost: 45000,
+  car_model_year: 2024,
+  drivers: [{
+    owner_id: "2345678901",
+    birthdate: "1990-03-15",
+    driving_percentage: 100
+  }]
 )
 ```
 

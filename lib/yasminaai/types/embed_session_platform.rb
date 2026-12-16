@@ -2,11 +2,11 @@
 
 module Yasminaai
   module Types
-    module QuoteResponseQuotesItemType
+    module EmbedSessionPlatform
       extend Yasminaai::Internal::Types::Enum
 
-      TPL = "TPL"
-      COMPREHENSIVE = "Comprehensive"
+      WEB = "web"
+      WEBVIEW = "webview"
     end
   end
 end

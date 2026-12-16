@@ -10,15 +10,23 @@ module Yasminaai
 
         field :owner_id, -> { String }, optional: false, nullable: false
 
-        field :email, -> { String }, optional: true, nullable: false
+        field :authorized_person_id, -> { String }, optional: true, nullable: false
+
+        field :email, -> { String }, optional: false, nullable: false
 
         field :phone, -> { String }, optional: false, nullable: false
 
-        field :birthdate, -> { String }, optional: false, nullable: false
+        field :birthdate, -> { String }, optional: true, nullable: false
 
         field :car_sequence_number, -> { String }, optional: true, nullable: false
 
         field :custom_number, -> { String }, optional: true, nullable: false
+
+        field :maker_code, -> { Integer }, optional: true, nullable: false
+
+        field :model_code, -> { Integer }, optional: true, nullable: false
+
+        field :body_type_code, -> { Integer }, optional: true, nullable: false
 
         field :is_ownership_transfer, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

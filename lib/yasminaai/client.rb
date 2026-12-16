@@ -11,7 +11,7 @@ module Yasminaai
       @raw_client = Yasminaai::Internal::Http::RawClient.new(
         base_url: base_url || Yasminaai::Environment::SANDBOX,
         headers: {
-          "User-Agent" => "yasmina-motor-ruby/0.1.0",
+          "User-Agent" => "yasmina-motor-ruby/0.1.1",
           "X-Fern-Language" => "Ruby",
           Authorization: "Bearer #{token}"
         },
@@ -19,9 +19,19 @@ module Yasminaai
       )
     end
 
+    # @return [Yasminaai::VehicleLookups::Client]
+    def vehicle_lookups
+      @vehicle_lookups ||= Yasminaai::VehicleLookups::Client.new(client: @raw_client)
+    end
+
     # @return [Yasminaai::Quotes::Client]
     def quotes
       @quotes ||= Yasminaai::Quotes::Client.new(client: @raw_client)
+    end
+
+    # @return [Yasminaai::EmbedSessions::Client]
+    def embed_sessions
+      @embed_sessions ||= Yasminaai::EmbedSessions::Client.new(client: @raw_client)
     end
 
     # @return [Yasminaai::Policies::Client]

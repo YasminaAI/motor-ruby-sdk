@@ -15,6 +15,8 @@ module Yasminaai
         field :quote_reference_id, -> { String }, optional: false, nullable: false
 
         field :quote_price_id, -> { String }, optional: false, nullable: false
+
+        field :iban, -> { String }, optional: false, nullable: false
       end
     end
   end
